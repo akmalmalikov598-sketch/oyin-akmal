@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: uz-arena-fps
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
