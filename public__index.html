@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#060b14"><title>UZ ARENA ULTIMATE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<video id="camera-feed" autoplay playsinline muted></video><canvas id="world"></canvas><div class="screen-vignette"></div>
+<header><div class="brand">UZ<span>ARENA</span><small>ULTIMATE</small></div><div class="net-status" id="network">● CONNECTING</div></header>
+<main id="lobby" class="glass">
+<div class="eyebrow">MULTIPLAYER COMBAT PLATFORM</div><h1>ENTER THE<br><em>ARENA.</em></h1>
+<p class="intro">Do‘stlaring bilan real vaqt jangiga qo‘shil. Virtual jangchilar, taktik xaritalar va AR kamera rejimi.</p>
+<div class="tab-row"><button class="tab active" data-tab="guest">MEHMON</button><button class="tab" data-tab="account">AKKAUNT</button></div>
+<section id="guest-panel">
+<label>O‘yinchi nomi</label><input id="player-name" maxlength="18" placeholder="UZ_Player">
+</section>
+<section id="account-panel" hidden>
+<label>Login</label><input id="account-name" maxlength="18" placeholder="Username">
+<label>Parol</label><input id="account-password" type="password" placeholder="Kamida 8 belgi">
+<div class="two"><button id="sign-in" class="button secondary">KIRISH</button><button id="sign-up" class="button secondary">RO‘YXATDAN O‘TISH</button></div>
+</section>
+<div class="separator"></div>
+<div class="two">
+<div><label>O‘yin rejimi</label><select id="mode"><option value="ffa">FREE FOR ALL</option><option value="teams">TEAM BATTLE</option><option value="zombies">ZOMBIE SURVIVAL</option></select></div>
+<div><label>Arena</label><select id="map"><option value="neon">NEON DISTRICT</option><option value="hangar">IRON HANGAR</option><option value="desert">DESERT BASE</option></select></div>
+</div>
+<div class="two action-row"><button id="create-room" class="button primary">YANGI JANG</button><button id="camera-mode" class="button secondary">KAMERA</button></div>
+<label>Do‘stingiz xonasi kodi</label><div class="join-row"><input id="room-code" maxlength="8" placeholder="A1B2C3"><button id="join-room" class="button secondary">KIRISH</button></div>
+<div id="invite-link" class="invite"></div>
+<div class="leaderboard"><div class="section-title">GLOBAL RANKING <span>TOP 5</span></div><div id="leaders" class="leader-list">Reyting yuklanmoqda...</div></div>
+<p class="footnote">Kamera va AR uchun HTTPS, mos qurilma hamda ruxsat talab qilinadi. O‘yin faqat virtual avatarlar bilan ishlaydi.</p>
+</main>
+<section id="game-ui" hidden>
+<div class="hud-top"><div class="hud-pill">ROOM <b id="hud-room">------</b></div><div class="hud-pill">ROUND <b id="round">01</b></div><div class="hud-pill">SCORE <b id="score">0000</b></div><div class="hud-pill">KILLS <b id="kills">00</b></div></div>
+<div class="roster glass"><div class="section-title">OPERATORS <span id="player-count">0/10</span></div><div id="roster-list"></div></div>
+<div class="crosshair"><i></i><b></b></div>
+<div class="weapon-label">VX-09 <small>ENERGY RIFLE</small></div>
+<div class="bottom-hud"><div class="health glass"><div>VITALS <b id="hp">100</b>%</div><div class="health-track"><i id="health-bar"></i></div></div>
+<div class="control-cluster"><button id="fire" class="fire-button">FIRE</button><button id="ar-button" class="hud-button">AR</button><button id="voice-button" class="hud-button">VOICE</button><button id="respawn" class="hud-button">↻</button><button id="leave" class="hud-button danger">EXIT</button></div></div>
+<div id="chat" class="chat"><div id="chat-log"></div><form id="chat-form"><input id="chat-message" maxlength="160" placeholder="Jamoaga xabar..."><button>➤</button></form></div>
+<div id="round-banner" class="round-banner" hidden></div>
+</section>
+<div id="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script type="module" src="/js/main.js"></script>
+</body></html>

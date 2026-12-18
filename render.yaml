@@ -1,0 +1,29 @@
+databases:
+  - name: uz-arena-ultimate-db
+    databaseName: uz_arena
+    user: uz_arena
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: uz-arena-ultimate
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: uz-arena-ultimate-db
+          property: connectionString
+      - key: PUBLIC_URL
+        sync: false
+      - key: MAX_PLAYERS
+        value: 10
