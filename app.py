@@ -1,26 +1,15 @@
 import asyncio
 import json
 import random
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 MAX_PLAYERS = 32
 
-app = FastAPI(title="UZBEK LIFE RP")
-
 players: dict = {}
 sockets: dict = {}
-
-
-@app.get("/health")
-def health():
-    return {"ok": True, "players": len(players)}
-
-
-@app.get("/", response_class=HTMLResponse)
-def index():
-    return HTML_PAGE
 
 
 async def broadcast_loop():
@@ -40,9 +29,24 @@ async def broadcast_loop():
             players.pop(pid, None)
 
 
-@app.on_event("startup")
-async def on_startup():
-    asyncio.create_task(broadcast_loop())
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    task = asyncio.create_task(broadcast_loop())
+    yield
+    task.cancel()
+
+
+app = FastAPI(title="UZBEK LIFE RP", lifespan=lifespan)
+
+
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return JSONResponse({"ok": True, "players": len(players)})
+
+
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
+def index():
+    return HTML_PAGE
 
 
 @app.websocket("/ws")
@@ -318,6 +322,8 @@ setInterval(() => {
 }, 100);
 
 /* ---------- HUD / loop ---------- */
+let fps = 60, frames = 0, fpsT = 0, last = performance.now();
+
 function updateHud() {
   document.getElementById("hud").innerHTML =
     "<b>UZBEK LIFE RP</b><br>Ism: " + NAME +
@@ -325,8 +331,6 @@ function updateHud() {
     "<br>FPS: " + fps + " | " + profileName + (auto ? " (auto)" : "") +
     "<br>Tezlik: " + Math.round(Math.abs(car.v) * 3.6) + " km/h";
 }
-
-let fps = 60, frames = 0, fpsT = 0, last = performance.now();
 
 function adapt() {
   if (!auto) return;
